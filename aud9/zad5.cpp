@@ -12,3 +12,42 @@ using namespace std;
 // Потребно е да ги изброите сите појавувања на обликот „Х“ во рамките на матрицата.
 // Да се претпостави дека не смее да има поклопување на елементите од два облика „Х“ (пример 2).
 // Појавувањата на обликот „Х“ се бараат одлево-надесно и одгоре-надоле.
+
+int main() {
+    int n, m;
+    int matrix[100][100];
+    int mines[100][100];
+
+    cin >> n >> m;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            cin >> matrix[i][j];
+            mines[i][j] = 0;
+        }
+    }
+    int count = 0;
+
+    for (int i = 1; i < n - 1; i++) {
+        for (int j = 1; j < m - 1; j++) {
+            if (matrix[i][j] == 1 &&
+                matrix[i + 1][j] == 1 &&
+                matrix[i - 1][j] == 1 &&
+                matrix[i][j + 1] == 1 &&
+                matrix[i][j - 1] == 1
+            ) {
+                if (mines[i][j] == 0 &&
+                    mines[i + 1][j] == 0 &&
+                    mines[i - 1][j] == 0 &&
+                    mines[i][j + 1] == 0 &&
+                    mines[i][j - 1] == 0
+                ) {
+                    count++;
+                    mines[i][j] = mines[i + 1][j] = mines[i - 1][j] = mines[i][j + 1] = mines[i][j - 1] = 1;
+                }
+            }
+        }
+    }
+    cout << count << endl;
+    return 0;
+}
